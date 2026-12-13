@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Avenir Next', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  background: #f3eee6;
+  color: #1c1915;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+svg:focus-visible {
+  outline: 2px solid #0e6e68;
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 9.5rem;
+}
+
+::selection {
+  background: #cde7e3;
+  color: #0a524e;
+}
+
+.mic-bar {
+  width: 5px;
+  border-radius: 999px;
+  background: #0e6e68;
+  transform-origin: center bottom;
+  animation: mic 0.85s ease-in-out infinite;
+}
+
+.voice-bar {
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: #0e6e68;
+  transform-origin: center;
+  transform: scaleY(0.45);
+}
+
+.voice-bars.is-live .voice-bar {
+  animation: voice 0.75s ease-in-out infinite;
+}
+
+.voice-bars.is-live .voice-bar:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.voice-bars.is-live .voice-bar:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.voice-bars.is-live .voice-bar:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.voice-bars.is-live .voice-bar:nth-child(5) {
+  animation-delay: 0.12s;
+}
+
+.rec-dot {
+  animation: rec 1.2s ease-in-out infinite;
+}
+
+.talking {
+  animation: talk 0.7s ease-in-out infinite;
+}
+
+.coach-line {
+  animation: lineIn 0.9s ease;
+}
+
+.preview-orb {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  left: 50%;
+  top: 36%;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translate(-50%, -50%);
+}
+
+.preview-orb.is-playing {
+  animation: drift 3.2s ease-in-out infinite;
+}
+
+@keyframes mic {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes voice {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes talk {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+@keyframes lineIn {
+  from {
+    background-color: rgba(14, 110, 104, 0.16);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-40%, -60%) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mic-bar,
+  .voice-bars.is-live .voice-bar,
+  .rec-dot,
+  .talking,
+  .preview-orb.is-playing,
+  .coach-line {
+    animation: none;
+  }
+
+  .mic-bar,
+  .voice-bar {
+    transform: scaleY(0.7);
+  }
+}
